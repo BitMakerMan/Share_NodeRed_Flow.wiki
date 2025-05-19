@@ -107,7 +107,7 @@ Inviare un messaggio Telegram se la temperatura supera i 30°C.
     },
     {
         "id": "send-telegram",
-        "type": "telegram send",
+        "type": "telegram sender",
         "name": "Invia Telegram",
         "botid": "your-telegram-bot-id",
         "wires": []
@@ -117,10 +117,9 @@ Inviare un messaggio Telegram se la temperatura supera i 30°C.
 
 ### Come usarlo
 1. Collega il sensore di temperatura MQTT.
-2. Configura un bot Telegram con `node-red-contrib-telegrambot`.
+2. Configura un bot Telegram con `[node-red-contrib-telegrambot](https://flows.nodered.org/node/node-red-contrib-telegrambot)`.
 3. Importa il flusso e premi **Deploy**.
 
-Link Utile: https://flows.nodered.org/node/node-red-contrib-telegrambot
 ---
 
 ## 🚪 Apriporta smart con notifica email
