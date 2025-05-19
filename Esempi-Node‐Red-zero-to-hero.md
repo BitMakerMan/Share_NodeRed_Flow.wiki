@@ -26,45 +26,21 @@ Importa questo flusso in Node-RED per configurare rapidamente il progetto:
 ```json
 [
     {
-        "id": "e406399d9f533795",
-        "type": "telegram sender",
+        "id": "e363d702064d91c1",
+        "type": "function",
         "z": "b0cfb97eb513bc00",
-        "name": "",
-        "bot": "d031d697a567012e",
-        "haserroroutput": true,
-        "outputs": 2,
-        "x": 890,
-        "y": 500,
+        "name": "Registra Chat ID",
+        "func": "// Memorizza il chatId globalmente\nif (msg.payload && msg.payload.chat && msg.payload.chat.id) {\n    context.global.chatId = msg.payload.chat.id;\n    node.warn(\"Chat ID registrato: \" + context.global.chatId);\n} else {\n    node.warn(\"Errore: chat ID non trovato nel messaggio.\");\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 700,
+        "y": 400,
         "wires": [
-            [],
             []
         ]
-    },
-    {
-        "id": "d031d697a567012e",
-        "type": "telegram bot",
-        "botname": "TEST",
-        "usernames": "",
-        "chatids": "378990735",
-        "baseapiurl": "",
-        "testenvironment": false,
-        "updatemode": "polling",
-        "pollinterval": 300,
-        "usesocks": false,
-        "sockshost": "",
-        "socksprotocol": "socks5",
-        "socksport": 6667,
-        "socksusername": "anonymous",
-        "sockspassword": "",
-        "bothost": "",
-        "botpath": "",
-        "localbothost": "0.0.0.0",
-        "localbotport": 8443,
-        "publicbotport": 8443,
-        "privatekey": "",
-        "certificate": "",
-        "useselfsignedcertificate": false,
-        "sslterminated": false,
-        "verboselogging": false
     }
 ]
