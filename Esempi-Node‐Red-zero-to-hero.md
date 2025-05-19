@@ -91,26 +91,159 @@ Inviare un messaggio Telegram se la temperatura supera i 30°C.
 ```json
 [
     {
-        "id": "temp-sensor",
-        "type": "mqtt in",
-        "name": "Sensore Temperatura",
-        "topic": "home/temperature",
-        "broker": "your-broker-id",
-        "wires": [["check-temp"]]
+        "id": "e541a79bccd42414",
+        "type": "tab",
+        "label": "Flow 2",
+        "disabled": false,
+        "info": "Flusso di esempio per monitoraggio temperatura con Telegram",
+        "env": []
     },
     {
-        "id": "check-temp",
+        "id": "4cad8dd6034a7f8b",
         "type": "function",
+        "z": "e541a79bccd42414",
         "name": "Controlla temperatura",
-        "func": "if (msg.payload > 30) {\n    msg.payload = \"⚠️ Temperatura alta! Valore: \" + msg.payload + \"°C\";\n    return [null, msg];\n} else {\n    return [msg, null];\n}",
-        "wires": [["debug", "send-telegram"]]
+        "func": "if (msg.payload > 30) {\n    msg.payload = {\n        chatId: context.global.chatId,\n        type: 'message',\n        text: \"⚠️ Temperatura alta! Valore: \" + msg.payload + \"°C\"\n    };\n} else {\n    msg.payload = null;\n}\nreturn [msg];",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 660,
+        "y": 500,
+        "wires": [
+            [
+                "96d894a1c910e04a"
+            ]
+        ]
     },
     {
-        "id": "send-telegram",
+        "id": "96d894a1c910e04a",
         "type": "telegram sender",
-        "name": "Invia Telegram",
-        "botid": "your-telegram-bot-id",
-        "wires": []
+        "z": "e541a79bccd42414",
+        "name": "",
+        "bot": "d031d697a567012e",
+        "haserroroutput": true,
+        "outputs": 2,
+        "x": 890,
+        "y": 500,
+        "wires": [
+            [],
+            []
+        ]
+    },
+    {
+        "id": "dc099ded41b63563",
+        "type": "inject",
+        "z": "e541a79bccd42414",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "31",
+        "payloadType": "num",
+        "x": 430,
+        "y": 520,
+        "wires": [
+            [
+                "4cad8dd6034a7f8b"
+            ]
+        ]
+    },
+    {
+        "id": "cbac36eba62535e9",
+        "type": "inject",
+        "z": "e541a79bccd42414",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "20",
+        "payloadType": "num",
+        "x": 430,
+        "y": 480,
+        "wires": [
+            [
+                "4cad8dd6034a7f8b"
+            ]
+        ]
+    },
+    {
+        "id": "7558c7bd0292b9f0",
+        "type": "telegram receiver",
+        "z": "e541a79bccd42414",
+        "name": "",
+        "bot": "d031d697a567012e",
+        "saveDataDir": "",
+        "filterCommands": false,
+        "x": 450,
+        "y": 400,
+        "wires": [
+            [
+                "6bddce06943c3b09"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "6bddce06943c3b09",
+        "type": "function",
+        "z": "e541a79bccd42414",
+        "name": "Registra Chat ID",
+        "func": "// Memorizza il chatId globalmente\nif (msg.payload && msg.payload.chat && msg.payload.chat.id) {\n    context.global.chatId = msg.payload.chat.id;\n    node.warn(\"Chat ID registrato: \" + context.global.chatId);\n} else {\n    node.warn(\"Errore: chat ID non trovato nel messaggio.\");\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 640,
+        "y": 400,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "d031d697a567012e",
+        "type": "telegram bot",
+        "botname": "YourBotName",
+        "usernames": "",
+        "chatids": "YOUR_CHAT_ID",
+        "baseapiurl": "",
+        "testenvironment": false,
+        "updatemode": "polling",
+        "pollinterval": 300,
+        "usesocks": false,
+        "sockshost": "",
+        "socksprotocol": "socks5",
+        "socksport": 0,
+        "socksusername": "",
+        "sockspassword": "",
+        "bothost": "",
+        "botpath": "",
+        "localbothost": "0.0.0.0",
+        "localbotport": 0,
+        "publicbotport": 0,
+        "privatekey": "",
+        "certificate": "",
+        "useselfsignedcertificate": false,
+        "sslterminated": false,
+        "verboselogging": false
     }
 ]
 ```
