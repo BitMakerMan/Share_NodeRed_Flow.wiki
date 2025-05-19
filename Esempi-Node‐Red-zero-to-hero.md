@@ -120,6 +120,7 @@ Inviare un messaggio Telegram se la temperatura supera i 30°C.
 2. Configura un bot Telegram con `node-red-contrib-telegrambot`.
 3. Importa il flusso e premi **Deploy**.
 
+Link Utile: https://flows.nodered.org/node/node-red-contrib-telegrambot
 ---
 
 ## 🚪 Apriporta smart con notifica email
