@@ -85,7 +85,7 @@ Inviare un messaggio Telegram se la temperatura supera i 30°C.
 ### Nodi necessari
 - `mqtt in` (per ricevere dati da un sensore DHT11/DHT22)
 - `function` (per filtro temperatura)
-- `telegram bot` (per inviare messaggi)
+- `node-red-contrib-telegrambot` (per inviare messaggi)
 
 ### Flusso JSON
 ```json
