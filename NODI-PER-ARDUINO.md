@@ -74,4 +74,4 @@ Firmata è utile quando vuoi utilizzare Arduino come una **periferica intelligen
 3. Usi un programma esterno (es. Node-RED con `node-red-contrib-johnny5`) per leggere e scrivere sui pin
 
 
-- Arduino protocollo FIRMATA: [https://docs.arduino.cc/retired/hacking/software/FirmataLibrary/] (https://docs.arduino.cc/retired/hacking/software/FirmataLibrary/)  
+- **Pagina ufficiale Arduino Firmata**: [https://docs.arduino.cc/retired/hacking/software/FirmataLibrary/](https://docs.arduino.cc/retired/hacking/software/FirmataLibrary/)  
