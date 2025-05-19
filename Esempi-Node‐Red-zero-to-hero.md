@@ -158,7 +158,7 @@ Importa questo flusso in Node-RED per configurare rapidamente il progetto:
         "type": "telegram bot",
         "botname": "TEST",
         "usernames": "",
-        "chatids": "378990735",
+        "chatids": "",
         "baseapiurl": "",
         "testenvironment": false,
         "updatemode": "polling",
