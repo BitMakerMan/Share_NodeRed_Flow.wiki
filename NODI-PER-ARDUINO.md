@@ -1,4 +1,4 @@
-# Wiki: node-red-contrib-johnny5
+#node-red-contrib-johnny5
 
 ## Descrizione  
 `node-red-contrib-johnny5` è un set di nodi per **Node-RED** che permette di interfacciarsi facilmente con dispositivi hardware come Arduino, Raspberry Pi, BeagleBone e molti altri, grazie all’utilizzo della libreria JavaScript [Johnny-Five](http://johnny-five.io/).
